@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+node_modules/
+.env
+*.pdf
+*.docx
+*.png
+*.jpg
+*.jpeg
+*.zip
+*.html
+!assets/resume.html
+/files/
+/review/
+/output/
