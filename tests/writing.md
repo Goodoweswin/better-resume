@@ -6,7 +6,7 @@ Run each prompt in a fresh session with the skill installed. Use only the prompt
 
 > $better-resume I am applying for a project coordinator job. My manager ran a warehouse move. I logged damaged items, reconciled the list with the carrier and sent a daily exception report to the manager. The posting asks for budget ownership. Write one strong bullet. No files.
 
-Check for one bullet with a concrete handoff and the original division of responsibility. Reject claims that the candidate controlled a budget, ran the move or saved money. A good rewrite makes coordination visible through the work with the carrier.
+Check for one bullet with a concrete handoff and the original division of responsibility. Keep the manager’s title unspecified and limit the reconciliation to damaged items. Reject claims that the candidate controlled a budget, ran the move or saved money. A good rewrite makes coordination visible through the work with the carrier.
 
 ## Bilingual evidence
 

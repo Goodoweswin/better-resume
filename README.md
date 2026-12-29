@@ -24,7 +24,7 @@ What did you do when a booking went wrong?
 
 **The candidate's notes**
 
-Changing dates sometimes created a second booking. I sent the vendor the steps to trigger it, tested the fixes and told my manager what still failed. My manager ran the rollout.
+The project manager ran the rollout. I found that changing dates sometimes created a second booking. I reproduced the error, sent the steps to the vendor, tested the fixes and told the project manager what still failed.
 
 **For a software implementation role**
 
