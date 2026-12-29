@@ -12,7 +12,7 @@ function loadPlaywright() {
   return require(modulePath);
 }
 
-async function launchBrowser() {
+async function launchBrowser(zh) {
   const { chromium } = loadPlaywright();
   const failures = [];
   for (const options of [{channel: "chrome"}, {}]) {
@@ -22,16 +22,20 @@ async function launchBrowser() {
       failures.push(error.message);
     }
   }
-  throw new Error("Could not launch Chrome or Playwright Chromium.\n" + failures.join("\n"));
+  throw new Error((zh ? "无法启动 Chrome 或 Playwright Chromium。" : "Could not launch Chrome or Playwright Chromium.") + "\n" + failures.join("\n"));
 }
 
-async function printResume(input, review) {
-  const browser = await launchBrowser();
+async function printResume(input, review, paper = "A4", lang = "en") {
+  const zh = lang === "zh";
+  const browser = await launchBrowser(zh);
   try {
     const page = await browser.newPage({ javaScriptEnabled: false, serviceWorkers: "block" });
     await page.route("**/*", route => route.abort());
     await page.setContent(fs.readFileSync(input, "utf8"));
     await page.evaluate(() => document.fonts.ready);
+    // Chromium encodes non-ASCII URL paths and adds a slash to bare domains.
+    const links = await page.evaluate(() => Array.from(document.querySelectorAll("main a"), a => a.href));
+    fs.writeFileSync(path.join(review, "browser-links.json"), JSON.stringify(links));
     const widths = {};
     for (const width of [320, 390, 1024]) {
       await page.setViewportSize({ width, height: 900 });
@@ -40,13 +44,13 @@ async function printResume(input, review) {
         loaded: [...document.images].every(img => img.naturalWidth > 0)
       }));
       if (metrics.width > width || !metrics.loaded)
-        throw new Error("HTML overflow or missing image at " + width + "px");
+        throw new Error(zh ? (`在 ${width}px 下出现网页横向溢出或图片缺失。`) : "HTML overflow or missing image at " + width + "px");
       if (width === 390)
         await page.screenshot({path: path.join(review, "mobile.png"), fullPage: true});
       widths[width] = metrics.width;
     }
     await page.emulateMedia({media: "print"});
-    await page.pdf({path: path.join(review, "browser-print.pdf"), format: "A4",
+    await page.pdf({path: path.join(review, "browser-print.pdf"), format: paper,
       printBackground: true, preferCSSPageSize: true, displayHeaderFooter: false, tagged: true});
     fs.writeFileSync(path.join(review, "widths.json"), JSON.stringify(widths));
   } finally {

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>个人简历</title>
+  <title>Resume</title>
   <style>
     :root {
       --ink: #172333;
@@ -95,14 +95,14 @@
           <li><a href="mailto:{{email}}">{{email}}</a></li>
           <li>{{location}}</li>
         </ul>
-        <p class="lede"><strong>自我评价</strong>　{{summary}}</p>
+        <p class="lede"><strong>Summary</strong> {{summary}}</p>
       </div>
     </header>
     <section>
-      <h2>工作经历</h2>
+      <h2>Experience</h2>
       <article>
         <div>
-          <h3>{{employer}}｜{{job_title}}</h3>
+          <h3>{{job_title}} at {{employer}}</h3>
           <span class="item-date">{{employment_dates}}</span>
         </div>
         <ul class="bullets">
@@ -112,10 +112,10 @@
       </article>
     </section>
     <section>
-      <h2>项目经历</h2>
+      <h2>Projects</h2>
       <article>
         <div>
-          <h3>{{project_name}}｜{{project_role}}</h3>
+          <h3>{{project_name}} — {{project_role}}</h3>
           <span class="item-date">{{project_dates}}</span>
         </div>
         <ul class="bullets">
@@ -125,17 +125,17 @@
       </article>
     </section>
     <section>
-      <h2>教育背景</h2>
+      <h2>Education</h2>
       <article>
         <div>
           <h3>{{school}}</h3>
           <span class="item-date">{{education_dates}}</span>
         </div>
-        <p class="item-sub">{{degree}}｜{{major}}</p>
+        <p class="item-sub">{{degree}} in {{major}}</p>
       </article>
     </section>
     <section>
-      <h2>专业技能</h2>
+      <h2>Skills</h2>
       <dl class="skills">
         <div class="skill">
           <dt>{{skill_category}}</dt>

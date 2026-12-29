@@ -1,50 +1,47 @@
-# 把普通经历写出竞争力
+# Writing about work that matters to the reader
 
-以下案例均为虚构，仅示范如何选择表达角度。不要将示例里的经历、指标或结果带入候选人的简历。
+All examples here are fictional. Use only facts from the candidate’s own materials in a real application.
 
-## 先判断缺少什么
+## Choose what earns space
 
-| 素材看起来像 | 先寻找 | 写作取舍 |
-|---|---|---|
-| 应届生只有课程、社团或短期实习 | 本人交付的作品、服务对象、被使用的场景、收到的反馈 | 保留真实项目性质，突出一项具体交付。课程项目不写成企业任职 |
-| 跨行，职位名不匹配 | 原工作与目标岗位共有的判断任务、约束或交付物 | 保留原行业名词，用目标岗位能理解的动作解释价值 |
-| 做了很多日常事务 | 哪类例外最难处理、建立了什么检查规则、谁依赖这项工作 | 写清一个关键差错如何被发现、记录或防止重复发生 |
-| 技术或研究细节太多 | 研究问题、比较对象、适用条件、谁据此决定下一步 | 先写结果能支持什么判断，再选择一项关键方法。保留样本范围与限制 |
-| 资深候选人项目太多 | 影响范围、资源取舍、团队分工、可归因的成果 | 默认一页，展开最相关且能证明职责层级的经历，早期同类经历合并压缩，保留机构、职务和日期 |
-| 自由职业、职业间隔或保密项目 | 可以公开的项目类型、工作边界、交付物和期间 | 按真实合作方式署名，隐去受限名称、敏感指标与客户细节；不补造连续任职记录 |
+Recommend one page and use it by default. Expand only when the user explicitly requests more. Identify the most important task in the role and put the strongest evidence of that skill in the top half of the page.
 
-## 同一件事，三种有依据的写法
+| Candidate’s situation | What to look for |
+| --- | --- |
+| First job | A class project, internship or volunteer assignment with a clear audience and a useful deliverable. Label the setting accurately. |
+| Career change | A decision the candidate has already made in a different field. Keep the original job title and explain the shared task in plain English. |
+| Routine responsibilities | An exception that took judgment to resolve, a check the candidate introduced or a handover others relied on. |
+| Senior role | A tradeoff the candidate had authority to make, the scope of that decision and the outcome they can explain. Compress repetitive earlier roles. |
+| Confidential work | An approved description of the client type, scope and deliverable. Omit identifying details and restricted figures. |
 
-**原料**　门店客服每周归类退货工单，发现部分客户把“已寄回”理解为“退款完成”。候选人画了一张状态图，整理了四条答复，主管采用后放进值班手册。没有回访指标，也没有修改订单系统。
+## Tailor one experience to two roles
 
-| 求职方向 | 可以写进简历的句子 |
-|---|---|
-| 客服培训 | 将退货状态整理成流程图和四条答复，供客服解释寄回与退款的区别，内容被主管纳入值班手册。 |
-| 产品运营 | 从每周退货工单中发现客户容易混淆寄回与退款完成两个节点，绘制状态图，明确各节点对应的用户提示。 |
-| 流程管理 | 梳理退货工单中的状态歧义，把处理节点与客服答复逐项对应，形成值班手册采用的四条说明。 |
+A support associate reviewed return tickets each week. Customers often assumed they had received a refund as soon as they shipped an item back. The associate drew a flowchart and wrote four replies. A supervisor added both to the team handbook.
 
-三种写法分别强调培训材料、用户理解和流程规范。投产品运营时可以补上手册采纳这个结果。现有证据无法支持“主导退款系统改版”或“客诉下降 30%”。
+**For a customer training role**
 
-## 加强表述时，升级证据
+> Created a returns flowchart and four sample replies that the supervisor added to the support handbook to help agents explain refund timing.
 
-**例一　团队有成果，本人贡献不显眼**
+**For a product operations role**
 
-材料显示，三人团队做了活动报名工具，候选人设计重复报名、临时取消等测试用例，发现并复现了两个重复扣减名额的问题，开发同学修复后本人完成回归测试。
+> Identified recurring confusion about refund timing in weekly ticket reviews and mapped what agents should tell customers at each stage of a return.
 
-- 简写可用“负责报名工具的异常场景测试，复现并跟进两个名额扣减问题。”
-- 对质量保障岗位，更有说服力的写法是“针对重复报名与临时取消设计测试用例，定位两处名额被重复扣减的情形，在开发修复后复测名额变化。”
-- 英文可以写为 “Designed test cases for repeat registrations and late cancellations, reproduced two double-counting defects, and verified the fixes.” 不把修复代码归给测试者。
+The handbook gives concrete evidence of adoption. A claim about fewer complaints would require follow-up data. Use language from the job description only where it describes the actual work.
 
-**例二　没有业务收益数字**
+## Translate the candidate’s contribution
 
-“协助仓库整理表格”可以追问交接前后谁能做什么。若本人只是整理了异常记录，写“逐笔核对出入库记录，整理数量不符的订单供仓库复查”。若另有交接班采用记录，可再写“交接班时据此逐单确认处理状态”。只有确有同口径前后数据，才写耗时或差错率的变化。
+The Chinese phrase “协助跟进系统上线问题” means “helped follow up on issues during a software rollout.” Ask what the candidate did after an issue came in. Suppose they collected reports from hotel staff, reproduced booking errors and retested fixes supplied by a vendor. A manager directed the rollout.
 
-**例三　研究和技术经历要讲给外行听**
+> Collected front desk reports during a reservation system rollout, reproduced booking errors and verified the vendor’s fixes.
 
-“训练分类模型并做误差分析”可以写成“对照人工标注检查漏检样本，发现误判集中在低照度图像，将这类样本单列为下一轮测试集”。先确认确实做过这一步。若只提出补测建议，末句改成“建议增加低照度场景的测试样本”。面向技术岗再补模型、数据划分和已核实的评价指标。
+The verbs show precisely what the candidate handled. “Led the rollout” would assign them the manager’s responsibility. If the candidate only logged reports and passed them along, write “Logged booking issues reported by front desk staff and sent them to the software vendor for review.”
 
-## 当材料仍然单薄
+## Make technical findings useful
 
-选择最能改变写法的一个问题，例如“你发现了哪个别人没注意到的问题？”“最后交出去的东西，下一位同事拿它做了什么？”“哪项决定是你作出的，哪项是团队作出的？”有资料就先写到证据允许的程度，可选补充项放在回复里。
+For a reader outside the field, explain the finding and the decision it informed. Keep enough detail for a specialist to assess the claim.
 
-写完后删掉项目中那句最响亮的形容词。如果读者仍能说出候选人做过什么选择、带来什么有用的变化，优先保留精简版。
+> Compared missed detections with human annotations, found that most misses occurred in low light and recommended a separate low-light test set.
+
+Check that the evidence supports “most.” If the candidate identified only a few examples, say “Found missed detections in low-light images.” Distinguish a recommendation from a test the team actually ran.
+
+Before finalizing, ask whether the candidate could explain the most impressive bullet in an interview. Check who made the decision, who used the work and how any stated change was measured.

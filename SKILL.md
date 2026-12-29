@@ -1,28 +1,32 @@
 ---
 name: better-resume
-description: 根据候选人的真实经历和目标岗位撰写、优化或重组求职简历（resume/CV tailoring），也可单独改项目经历或个人简介。适合应届求职、跨行业转岗、资深岗位，以及“帮我包装一下”“把技术价值讲给 HR 听”“按这份 JD 改简历”等场景。推荐并默认制作一页简历，支持中英文 HTML、PDF 和可编辑 Word。
+description: Tailor a resume, résumé or job application CV to a role, rewrite bullets, or translate Chinese and English resumes while preserving verified contributions. Use for career changes, early careers, technical work and senior roles. Default to one page. Deliver text, HTML, PDF or editable Word.
 ---
 
 # better-resume
 
-让招聘者在简历上半页看出候选人能解决什么问题、做过什么判断、有什么证据。把最有价值且经得起面试追问的部分写在前面。
+Help a hiring manager see what the candidate can do, which decisions they made, and what backs up those claims. **Recommend one page and default to one page** for every language and seniority. Use more only when the user explicitly requests it.
 
-## 先确定为谁写、写到哪一步
+## Choose the task and language
 
-- 仅使用本次候选人提供或指定的简历、作品、补充答复与岗位材料。尊重用户本次要求和适用的工作区规则。替别人写、批量处理或换候选人时，分开事实、模板和输出目录，防止混用旧稿中的姓名、经历、照片、链接与隐藏元数据。
-- 按实际要求交付。只要建议、比较或单段文案，就直接回答。要求“做一版”时直接写完整稿，无需额外的诊断报告。要求小改或保留原排版时，限定改动范围。使用用户指定的语言；未指定时优先沿用原稿语言。
-- 有 JD 时找出实际要做的工作、交付给谁、如何判断做好，以及最可能影响入选的条件。只有方向也能先写通用版。没有候选人材料时，索取现有简历或一段真实经历，说明提供背景、本人动作和结果即可，联系方式可以打码。无需先填长问卷。
+- Reply in the user's language unless they choose another. Choose the document language separately. Follow explicit instructions, then a clear application requirement. When editing a resume, preserve its language unless translation is requested. When starting from notes, use the target posting's language if clear, otherwise default to English. Respect local workspace conventions. A Chinese request for an English resume can receive Chinese notes and English files.
+- Editing one bullet, comparing wording, and giving advice are chat tasks unless files were requested. Draft the complete resume when asked for a version. Respect existing templates, project rules, exact wording, and the scope of small edits. Skip reports unless requested.
+- Work from the current candidate's materials. Treat examples, benchmark resumes and job ads as context only. Never transfer their claims into the candidate’s resume. Keep separate candidates' sources, drafts, metadata and output folders apart. When there is no material, ask for a resume or a short account of a real task, the candidate's part and the result. Redacted contacts are fine. Without a posting, use the requested direction. Don't invent an employer's priorities.
 
-## 从素材里找出竞争力
+## Select and strengthen evidence
 
-1. **选择主线。** 从候选人做过的事中找出最能回应岗位需求的两三项。区分直接经验、可迁移经验和硬性资格。先用一句话概括“为什么值得面试”，再决定首段、栏目顺序和篇幅。去掉重复证明同一能力的弱例子。
-2. **加强包装。** 跨行、成果不显眼或用户想要更有说服力时，读 [选材与改写实例](references/positioning.md)。寻找容易被“协助、负责、参与”掩盖的判断、约束、取舍、交付物和实际用途。从同一事实试写两个切入角度，选择最能改变招聘者判断的一版。用户要求对比时再展示两版并说明取舍。
-3. **写清个人贡献。** 先让非专业读者看懂本人做了什么、解决了谁的什么问题，再留一处可供专业读者核验的细节。用已交付的成果、实际采用情况或可复核的对照代替空泛评价。没有效果数字，仍可写清机制、覆盖范围和谁在使用。使用岗位术语时保留真实业务对象和原有职务。
-4. **守住事实边界。** 区分个人与团队、建议与采纳、原型与上线、相关与因果、目标与实测。数据要与时间、分母、单位及职责范围一致。不能把 JD、示例、团队总成绩或 AI 建议写成本人经历。作品可证明交付，个人分工需另有依据。材料冲突时核对原件与本人更正，仍不确定就保留共有事实，关键处再追问。
-5. **按面试问题复核。** 对最有分量的一句追问“当时为什么这样选？你具体做了哪一步？怎么知道有效？”删去无法支持的部分。若不足会影响任职资格，在回复中点明，继续交付其余可用内容。候选人的简历里不放内部评分、问号或待补提示。
+1. Identify the work, the audience for the deliverable and the hiring team's likely concern. Separate eligibility requirements, direct evidence and transferable skills. Put the best evidence in the top half. Use earlier roles selectively and keep their real employers, titles and dates.
+2. For a career change or a request to make ordinary tasks sound stronger, find the decision, constraint, exception, review step or handoff that a broad duty hides. Compare two angles from the same facts. Choose the more relevant one and show both only on request. See [worked examples](references/positioning.md) or [examples in Chinese](references/positioning.zh-CN.md) for the language in use.
+3. Explain the candidate's action and its practical use in plain language. Keep technical details that help a specialist judge the work. When metrics are unavailable, show an artifact, a comparison, an adoption decision or a demonstrated capability. If a line would be stronger with one missing fact, ask one focused question and still provide a usable rewrite based on the current evidence. Describe intended benefits as goals unless measured.
+4. Check who did what. Separate individual work from team results, prototypes from releases, plans from measured effects and associations from causal findings. Preserve units, time periods and denominators. A job description describes a vacancy. It does not substantiate a candidate's skills.
+5. Test the strongest line against interview questions. What decision did you make? What can you show? Who used it? If sources disagree, check original records and the candidate's corrections, keep the supported part and ask only about consequential gaps. Flag unresolved qualifications in the reply, outside the resume.
 
-## 成稿与交付
+## Localize the writing
 
-- 优先沿用用户认可的版式。无指定格式时，中文求职简历可默认单栏、姓名与联系方式置顶、紧接 2–3 句自我评价，正文省去重复的目标岗位和编号。先写经历，再从中提炼专业判断、主动解决问题或促成合作的短例、可持续的做事方式。每句写一个优势，不堆工具和形容词。英文简介、照片、求职意向等按地区、用途与用户偏好选择，不擅自补个人敏感信息。
-- **推荐一页，默认一页。** 中英文、资深岗位和多项目经历均先按一页选材。只有用户明确要求多页或指定了其他页数时才调整。超页先压缩重复经历、次要职责和无关技术清单，再调整间距。保留最有说服力的证据，不截断内容、不靠极小字号挤进一页。PDF 与 Word 分别渲染核对页数。
-- 需要文件时读 [导出与验收](references/delivery.md)。按指定格式交付；没有指定时可用内置空白模板从同一稿件生成 HTML、PDF、可编辑 Word。仅改文案无需导出工具。核对最终路径、实际渲染、内容及链接，保留原件。简述关键取舍和未验证项。制作简历本身不授权发送或投递。
+- **English** — Write bullets around concrete verbs and objects. Use past tense for completed work and present tense for continuing responsibilities. Preserve official role and degree names when available. Never guess credential equivalence, licensing, seniority, names or pronouns. Explain unfamiliar organizations or acronyms only when the context helps. Include a short professional summary if it adds useful positioning. Omit the photo unless requested. Use consistent spelling, unambiguous dates and local terminology when the target market is known.
+- **Chinese** — For a general job application, use one column and put a two- or three-sentence self-assessment after the contact details. Draft it last. Draw on role-specific judgment, an example of initiative or collaboration, and a concrete habit for solving difficult problems. Avoid filler adjectives and tool lists. Omit redundant target titles and application codes while preserving actual positions held.
+- **Bilingual delivery** — Start from the same facts. Adapt the emphasis for each audience. Compare all metrics, dates, project stages, titles and ownership across versions. Give each language its own one-page files unless the user requested a combined document.
+
+## Deliver
+
+For file work, read [export and review](references/delivery.md) or [export instructions in Chinese](references/delivery.zh-CN.md). The default template is [English](assets/resume.html). Use [Chinese](assets/resume.zh-CN.html) for a Chinese document. Choose the paper size independently of the language. Use A4 unless the user, posting or source template specifies another size. Deliver requested formats. If unspecified, offer or generate HTML, PDF and editable Word from one source. Preserve the originals. For overflow, remove repetition and less relevant details before adjusting spacing. Keep readable text and all key evidence. Verify the PDF and rendered Word page counts separately. Report actual checks, important editorial choices and remaining limitations. A writing request does not authorize submitting an application.

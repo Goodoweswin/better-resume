@@ -1,52 +1,85 @@
-# better-resume
+![better-resume · A Codex skill · One page that shows what you did](docs/cover.svg)
 
-把“参与过什么”写成“我做了什么判断，交付了什么，解决了谁的问题”。
+<p align="center">
+  <a href="#install">Install</a> &nbsp; · &nbsp;
+  <a href="#try-it">Try it</a> &nbsp; · &nbsp;
+  <a href="docs/preview.png">Sample resume</a> &nbsp; · &nbsp;
+  <a href="references/delivery.md">Export guide</a> &nbsp; · &nbsp;
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-**better-resume** 是一个中英文简历写作 Skill。给它一份现有简历或几段经历，再附上岗位描述，它会围绕招聘方关心的任务重组选材，帮你写出能在面试中讲清楚的个人贡献。适合校招、跨行业转岗，也适合把技术和研究经历讲给非专业读者。
+**better-resume** turns rough notes and a job description into a one-page resume you can explain in an interview. Use it in Codex to rewrite a bullet, highlight transferable skills or prepare separate English and Chinese applications. Export HTML, PDF and editable Word when you need files.
 
-**推荐一页，默认一页。** 支持单段改写、完整简历，以及 HTML、PDF 和可编辑 Word 导出。
+## What did you actually do?
 
-## 同一段经历，怎么写出不同的价值
+<a href="docs/preview.png"><img src="docs/preview.png" alt="One-page sample resume for a hotel supervisor moving into software implementation" width="31%" align="right"></a>
 
-下面是一个虚构案例。候选人每周整理退货工单，发现顾客常把“已寄回”当成“退款完成”，于是画了流程图、写了四条答复。主管把这些内容收进了交班手册。
+**First draft**
 
-| 应聘方向 | 简历里的写法 |
-| --- | --- |
-| 产品运营 | 从退货工单中识别出用户容易混淆的两个节点，绘制状态图，明确寄回商品与退款完成时应分别给出什么提示。 |
-| 客服培训 | 把退货流程整理成一张图和四条常见问题答复，供客服解释寄回与退款的区别，内容被主管纳入交班手册。 |
+> Helped with a booking system rollout.
 
-两版都保留了候选人的真实分工。没有客诉统计，就用手册采纳这个可核实的结果。更多例子见[选材与改写实例](references/positioning.md)。
+**One useful follow-up**
 
-## 安装
+What did you do when a booking went wrong?
 
-在 macOS 或 Linux 上，用 Git 将仓库克隆到 Codex 的个人技能目录。
+**The candidate's notes**
+
+Changing dates sometimes created a second booking. I sent the vendor the steps to trigger it, tested the fixes and told my manager what still failed. My manager ran the rollout.
+
+**For a software implementation role**
+
+- Reproduced a duplicate booking error triggered by date changes and sent the vendor the steps to recreate it.
+- Retested the vendor’s fixes and reported unresolved cases to the project manager.
+
+The rewrite gives the interviewer something specific to ask about. No invented impact figures or inflated ownership.
+
+[View the fictional one-page example](docs/preview.png) · [Read more rewrites](references/positioning.md)
+
+<br clear="right">
+
+## Install
+
+In a terminal on macOS or Linux, clone the skill into your Codex skills folder.
 
 ```bash
 git clone https://github.com/Goodoweswin/better-resume.git "${CODEX_HOME:-$HOME/.codex}/skills/better-resume"
 ```
 
-也可以[下载 ZIP](https://github.com/Goodoweswin/better-resume/archive/refs/heads/main.zip)，解压后将文件夹改名为 `better-resume`，放进 Codex 的 `skills` 目录。确认 `better-resume/SKILL.md` 直接位于该文件夹内。开启新会话，用 `$better-resume` 调用。
+Or [download the ZIP](https://github.com/Goodoweswin/better-resume/archive/refs/heads/main.zip). Extract it, find the folder containing `SKILL.md`, rename that folder `better-resume` and put it in your Codex `skills` directory. The default path is `~/.codex/skills/better-resume/SKILL.md`.
 
-## 试一试
+Start a new Codex session and type `$better-resume`. **Text editing needs no export tools.** You can start with redacted notes. Keep real applications, contact details and photos outside this public repository.
 
-**根据岗位定制**
+## Try it
 
-> $better-resume 请根据这份 JD 和我的简历做一页中文版。把最匹配的经历放在上半页，保留个人分工，导出 HTML、PDF 和可编辑 Word。
+**Make a career change**
 
-**跨行业转岗**
+> $better-resume I’m moving from hotel operations into software implementation. Use my notes and this job description to rewrite my top three bullets. Explain which details show transferable skills.
 
-> $better-resume 我从酒店前台转软件实施，参与过一次预订系统切换。请帮我找到可迁移的经验，只改项目经历，分别给出偏业务流程和偏用户培训的写法。
+**Show technical work to a broader audience**
 
-**英文简历**
+> $better-resume Rewrite this research project for a data analyst role. Keep one technical detail that helps a specialist judge the work. Give me a version a recruiter can understand.
 
-> $better-resume Rewrite my research experience for a data analyst role. Keep it to one page, explain what I personally delivered, and flag any claims that need evidence.
+**Work across languages**
 
-没有现成简历也可以开始。写明应用场景、你亲自做过的事和最终交付物即可。联系方式可以先打码，请勿把真实简历、照片或私人材料提交到公开仓库。
+> $better-resume Turn my Chinese resume into a one-page English resume for this posting. Give feedback in Chinese. Keep job titles, dates, numbers and project status consistent.
 
-## 文件导出
+**One page is recommended and is the default**, including for senior roles. Ask explicitly for more pages if needed. New drafts use the target posting’s language when clear and otherwise default to English. Existing resumes keep their language unless you request a translation or the application specifies one.
 
-只改文字不需要安装导出依赖。三格式导出使用[空白 HTML 模板](assets/resume.html)，需要 Python 3、Node.js、Playwright、Chrome 或 Chromium、LibreOffice 及对应语言的字体。Python 依赖为 `lxml`、`python-docx`、`pypdf`、`pypdfium2` 和 `Pillow`。
+## Export a sample
 
-脚本会分别渲染 PDF 和 Word，检查 A4 页数、正文一致性、链接和手机布局，并生成预览。默认任一版本超过一页就提示精简。只有明确要求多页时才调整上限。最终请核对版面、日期、数字和成果归属。
+With the [export dependencies](references/delivery.md#run-the-local-exporter) available, run this from the repository root. Choose a fresh output folder for each run.
 
-[查看导出与验收步骤](references/delivery.md) · [查看 Skill 指令](SKILL.md)
+```bash
+python3 -B scripts/build.py examples/operations.html ../resume-demo --paper letter --stem Resume --spacing 1.2
+```
+
+The [fictional example](examples/operations.html) works without personal data. For your own application, start with the [English](assets/resume.html) or [Chinese](assets/resume.zh-CN.html) template. A4 is the default. US Letter works with either language.
+
+| Output | What you get |
+| --- | --- |
+| `files/` | HTML, PDF, editable DOCX and an internal validation report |
+| `review/` | PDF and Word page previews, a mobile screenshot and temporary rendering files |
+
+The exporter checks the PDF and Word page counts independently, compares extracted text and link targets, and checks for mobile overflow. Review the claims and final layout yourself. Word pagination is verified with LibreOffice and can vary by application and installed fonts.
+
+[Skill instructions](SKILL.md) · [Writing examples](references/positioning.md) · [Export and review](references/delivery.md) · [Writing checks](tests/writing.md)

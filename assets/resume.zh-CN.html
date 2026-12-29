@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人简历</title>
+  <style>
+    :root {
+      --ink: #172333;
+      --accent: #1d4262;
+      --muted: #4d5b6b;
+      --rule: #c8d5df;
+      font: 10.5pt/1.48 Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      color: var(--ink);
+      background: #eef1f4;
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, h3, p, dl, dd, ul { margin: 0; }
+    main {
+      width: min(100%, 210mm);
+      margin: 24px auto;
+      padding: 14mm 16mm;
+      background: white;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--accent); text-underline-offset: .15em; }
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      padding-bottom: 8pt;
+      border-bottom: 1.6pt solid var(--accent);
+    }
+    .portrait { width: 20mm; height: auto; margin-left: 5mm; }
+    h1 { font-size: 25pt; line-height: 1.2; }
+    .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2pt 1.2em;
+      margin-top: 3pt;
+      padding: 0;
+      list-style: none;
+      font-size: 10pt;
+      color: var(--muted);
+    }
+    .contacts li { min-width: 0; }
+    .lede { margin-top: 6pt; }
+    .lede strong, h2, dt, li::marker { color: var(--accent); }
+    section { margin-top: 9pt; }
+    h2 {
+      font-size: 12pt;
+      padding-bottom: 2pt;
+      margin-bottom: 4pt;
+      border-bottom: .7pt solid var(--rule);
+    }
+    article + article { margin-top: 6pt; }
+    article > div {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1pt 1em;
+    }
+    h3 { font-size: 11pt; }
+    .item-date { font-size: 9.5pt; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .bullets { padding-left: 1.3em; list-style: disc; }
+    .item-sub, .bullets, .bullets li + li, .skill + .skill { margin-top: 2pt; }
+    .skill { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: .7em; }
+    :lang(en) .skill { grid-template-columns: 10em minmax(0, 1fr); }
+    dt { font-weight: bold; }
+    @media screen and (max-width: 680px) {
+      main { margin: 0; padding: 22px 5vw; }
+      .portrait { width: 16mm; margin-left: 3mm; }
+      .contacts { gap: 2pt 1em; }
+      article > div, .skill { display: block; }
+      .skill + .skill { margin-top: 6pt; }
+    }
+    @page { size: A4; margin: 14mm 16mm; }
+    @media print {
+      :root { background: white; }
+      main { width: auto; padding: 0; margin: 0; }
+      h2, article > div { break-after: avoid; }
+      header, li, .skill { break-inside: avoid; }
+      p { orphans: 2; widows: 2; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>{{name}}</h1>
+        <ul class="contacts">
+          <li>{{phone}}</li>
+          <li><a href="mailto:{{email}}">{{email}}</a></li>
+          <li>{{location}}</li>
+        </ul>
+        <p class="lede"><strong>自我评价</strong>　{{summary}}</p>
+      </div>
+    </header>
+    <section>
+      <h2>工作经历</h2>
+      <article>
+        <div>
+          <h3>{{employer}}｜{{job_title}}</h3>
+          <span class="item-date">{{employment_dates}}</span>
+        </div>
+        <ul class="bullets">
+          <li>{{work_contribution}}</li>
+          <li>{{work_result}}</li>
+        </ul>
+      </article>
+    </section>
+    <section>
+      <h2>项目经历</h2>
+      <article>
+        <div>
+          <h3>{{project_name}}｜{{project_role}}</h3>
+          <span class="item-date">{{project_dates}}</span>
+        </div>
+        <ul class="bullets">
+          <li>{{project_contribution}}</li>
+          <li>{{project_result}}</li>
+        </ul>
+      </article>
+    </section>
+    <section>
+      <h2>教育背景</h2>
+      <article>
+        <div>
+          <h3>{{school}}</h3>
+          <span class="item-date">{{education_dates}}</span>
+        </div>
+        <p class="item-sub">{{degree}}｜{{major}}</p>
+      </article>
+    </section>
+    <section>
+      <h2>专业技能</h2>
+      <dl class="skills">
+        <div class="skill">
+          <dt>{{skill_category}}</dt>
+          <dd>{{skill_details}}</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

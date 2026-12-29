@@ -50,14 +50,16 @@ def inline(p, node, size=10.5, bold=False, italic=False):
         write(p, sub.tail, size, bold, italic=italic)
 
 
-def masthead(doc, header, portrait):
+def masthead(doc, header, portrait, content_width):
     box = doc
     if portrait:
         table = doc.add_table(rows=1, cols=2)
         table.autofit = False
         table.alignment = WD_TABLE_ALIGNMENT.CENTER
-        for col, cell, width in zip(table.columns, table.rows[0].cells, (154, 24)):
-            col.width = cell.width = Mm(width)
+        for col, cell, width in zip(
+            table.columns, table.rows[0].cells, (content_width - Mm(24), Mm(24))
+        ):
+            col.width = cell.width = width
             margins = OxmlElement("w:tcMar")
             for side in ("left", "top", "right", "bottom"):
                 edge = OxmlElement("w:" + side)
@@ -92,12 +94,12 @@ def masthead(doc, header, portrait):
     doc.core_properties.comments = ""
 
 
-def article(doc, node):
+def article(doc, node, content_width):
     p = doc.add_paragraph()
     fmt = p.paragraph_format
     fmt.keep_with_next = True
     fmt.space_before = Pt(3)
-    fmt.tab_stops.add_tab_stop(Mm(178), WD_TAB_ALIGNMENT.RIGHT)
+    fmt.tab_stops.add_tab_stop(content_width, WD_TAB_ALIGNMENT.RIGHT)
     inline(p, node.find("./div/h3"), bold=True)
     date = node.find('./div/*[@class="item-date"]')
     if date is not None:
@@ -126,11 +128,11 @@ def skill_column(section):
     return Pt(width) if width <= 156 else None
 
 
-def build_word(main, portrait, path, spacing):
+def build_word(main, portrait, path, spacing, size_mm=(210, 297)):
     doc = Document()
     page = doc.sections[0]
-    page.page_width, page.page_height = Mm(210), Mm(297)
-    page.top_margin = page.bottom_margin = Mm(13)
+    page.page_width, page.page_height = map(Mm, size_mm)
+    page.top_margin = page.bottom_margin = Mm(14)
     page.left_margin = page.right_margin = Mm(16)
     for name in ("Normal", "List Bullet", "Heading 1"):
         style = doc.styles[name]
@@ -138,7 +140,8 @@ def build_word(main, portrait, path, spacing):
         style.font.size = Pt(10.5)
         style.paragraph_format.line_spacing = spacing
         style.paragraph_format.space_after = Pt(0.5)
-    masthead(doc, main.find("header"), portrait)
+    content_width = page.page_width - page.left_margin - page.right_margin
+    masthead(doc, main.find("header"), portrait, content_width)
     for section in main.findall("section"):
         p = doc.add_paragraph(style="Heading 1")
         p.paragraph_format.space_before = Pt(7)
@@ -149,7 +152,7 @@ def build_word(main, portrait, path, spacing):
             './article | ./div[@class="stream"]/article | ./dl[@class="skills"]/div[@class="skill"]'
         ):
             if node.tag == "article":
-                article(doc, node)
+                article(doc, node, content_width)
             else:
                 p = doc.add_paragraph()
                 if column is not None:

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="324" viewBox="0 0 1280 324" role="img" aria-labelledby="title desc">
+  <title id="title">better-resume</title>
+  <desc id="desc">A Codex skill. One page that shows what you did. An illustrated resume has one line highlighted in lime.</desc>
+  <defs>
+    <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.1" fill="#c5e4cf" opacity=".25"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="324" rx="20" fill="#113b35"/>
+  <path fill="url(#dots)" d="M742 0h520v324H742z"/>
+  <g fill="#d5f381">
+    <path d="M74 63h29v5H74zm0 9h23v5H74zm0 9h16v5H74z"/>
+    <text x="119" y="82" font-family="monospace" font-size="19" font-weight="bold" letter-spacing="3">A CODEX SKILL</text>
+  </g>
+  <text x="71" y="187" font-family="Georgia,'Times New Roman',serif" font-size="102" letter-spacing="-4" fill="#fffced">better-resume</text>
+  <text x="76" y="253" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#e6efe2">One page that shows what you did.</text>
+  <g transform="rotate(10 1010 197)">
+    <rect x="893" y="57" width="251" height="324" rx="8" fill="#6da491"/>
+  </g>
+  <g transform="rotate(-8 985 192)">
+    <rect x="858" y="35" width="250" height="325" rx="8" fill="#071e1c" opacity=".32"/>
+    <rect x="852" y="27" width="250" height="325" rx="8" fill="#fffdf1"/>
+    <rect x="874" y="53" width="109" height="12" rx="2" fill="#184e44"/>
+    <rect x="874" y="78" width="141" height="5" rx="2" fill="#94afa0"/>
+    <path d="M875 100h204" stroke="#185246" stroke-width="1.5"/>
+    <text x="875" y="126" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#174b41" letter-spacing="1.6">EXPERIENCE</text>
+    <path d="M879 144h133m28 0h37" stroke="#55786e" stroke-width="6" stroke-linecap="round"/>
+    <path d="M865 157l218-2 2 20-218 3z" fill="#d5f381"/>
+    <path d="M879 167h180" stroke="#164d43" stroke-width="6" stroke-linecap="round"/>
+    <path d="M879 191h173m-173 16h117" stroke="#95ada4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M879 237h131m30 0h37" stroke="#55786e" stroke-width="6" stroke-linecap="round"/>
+    <path d="M879 257h177m-177 15h139m-139 15h158" stroke="#95ada4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1036 65l9 8 21-24" stroke="#21725b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <g fill="none" stroke="#d5f381" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1197 92q-2 44-88 58m15-19-20 20 26 10"/>
+    <path d="M793 209l-19-6m21 24-29 6m38 10-14 16"/>
+  </g>
+</svg>

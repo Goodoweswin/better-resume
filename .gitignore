@@ -12,6 +12,9 @@ node_modules/
 *.zip
 *.html
 !assets/resume.html
+!assets/resume.zh-CN.html
+!examples/operations.html
+!docs/preview.png
 /files/
 /review/
 /output/

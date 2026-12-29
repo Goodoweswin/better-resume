@@ -1,36 +1,57 @@
-# 文件生成与验收
+# Export and review
 
-**推荐一页，默认一页。** PDF 与 Word 各自渲染后都要检查。用户明确要求多页时才调整页数。文件名、格式、原模板和适用目录的交付约定按本次任务执行。
+**Recommend one page and default to one page.** Check both PDF and Word after rendering. Increase the limit only when the user has requested a longer resume.
 
-## 选择交付方式
+## Choose the output
 
-仅要文字时直接交付文案，不依赖脚本。用户指定原有模板或单独格式时，保留其结构与可编辑性，使用相应的文档工具。仅在需要从通用模板导出三种格式时使用下方脚本。缺少某个渲染器时，先用可用的本地工具完成其余部分，如实说明未生成或未经实际渲染的内容。
+Writing and editing text need no export tools. Preserve an existing template or a requested format using an appropriate document editor. For matching HTML, PDF and editable Word from the supplied layout, use the steps below. If a renderer is missing, deliver the available formats and state exactly which files or checks are missing.
 
-## 用空白模板创建独立工作稿
+## Prepare a private working copy
 
-复制 [空白模板](../assets/resume.html) 到本次任务的新目录，编辑副本。无需从其他项目取模板。模板不含示例候选人的资料。
+Copy the [English template](../assets/resume.html) or [Chinese template](../assets/resume.zh-CN.html) outside the repository. Give each candidate and language a separate working folder.
 
-- 按真实材料填入 `{{name}}` 等字段。用 HTML 解析器的文本和属性接口，或对填入值进行 HTML 转义。删掉无材料的整行、链接、区块和多余分隔符，按需复制、删减及调换 `section`、`article`、`li`。不要留下模板标记、无效邮箱或虚构联系方式。
-- 保留 `main > header` 中的 `h1` 和至少一个 `section`。联系方式 `ul.contacts`、简介 `p.lede` 均可整块删除。匿名稿可用用户认可的代称作标题。每个 `section` 有 `h2`。经历用 `article` 内的 `div > h3`、可选 `.item-date`、`p.item-sub` 或 `ul.bullets > li`。技能用 `dl.skills > div.skill` 下的 `dt` 和 `dd`。保留这些类名，Word 导出按结构取文。
-- 英文或其他语言同步调整 `html lang`、`title`、栏目名、标点和日期写法。不要在页首、标题、元数据或链接中保留上个版本的信息。仅在用户提供并希望使用照片时，将原图作为 `<img class="portrait">` 添加在 header 的文字容器之后，使用内嵌 JPEG 或 PNG。
-- 只渲染自己准备的静态副本。外来简历提取文字后放入模板，不复制脚本、跟踪资源、隐藏关键词和外部样式。链接使用完整的 `https://`、`mailto:` 或 `tel:` 地址，正文保持可选中。
+- Replace fields such as `{{name}}` using HTML-safe text and attributes. Remove unsupported fields, empty list items and unused sections. Duplicate or reorder entries as needed. Never use a fake address to fill a missing field.
+- Keep `main > header` with an `h1` and at least one `section` with an `h2`. The contact list `ul.contacts` and summary `p.lede` are optional. For a redacted version use an approved label.
+- The Word writer expects `article` with `div > h3`, optional `.item-date`, and `p.item-sub` or `ul.bullets > li`. Keep skill labels and details in `dl.skills > div.skill` as `dt` and `dd`. Check all separators after removing a field.
+- Match the document language in `html lang`, page title, headings, punctuation and dates. Remove old metadata. Only embed a photo when requested and supplied. Place `img.portrait` after the text container inside the header and use a JPEG or PNG data URI.
+- Work with a clean static copy. Do not carry over scripts, tracking images, hidden text or remote styles. Use complete `https://`, `mailto:` or `tel:` links.
 
-## 本地导出
+## Run the local exporter
 
-脚本依赖 Python 3（lxml、python-docx、pypdf、pypdfium2、Pillow）、Node.js 和 Playwright（可加载 `playwright` 模块并有 Chrome 或 Chromium）、LibreOffice（`soffice`）及相应语言字体。优先用已有的本地运行时。脚本可从 PATH 和常见 Codex 运行时位置查找工具。无需云端服务，不会自动安装依赖。
+Use Python 3 with `lxml`, `python-docx`, `pypdf`, `pypdfium2` and `Pillow`. The other requirements are Node.js with the `playwright` module, Google Chrome or Playwright Chromium, LibreOffice with `soffice`, and fonts covering the document's characters. Use your existing runtime if it has these dependencies.
 
-在 Skill 根目录执行下例，把路径换成本次已填好的工作稿和**尚不存在**的输出目录。如使用外部 Node 环境，令 `NODE_PATH` 指向安装了 Playwright 的模块目录，或从已安装该模块的受信工作区调用脚本。
+If you need a separate environment, install the dependencies from the repository root. For example, on macOS or Linux with Python 3, Node.js, npm and LibreOffice installed, use the following commands.
 
 ```bash
-python3 -B scripts/build.py /path/to/resume.html /path/to/new-proof --stem Resume
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
 ```
 
-- `--stem` 只传文件名主体。可重复传入 `--exclude` 检查不得出现在正文的短语，如旧岗位编号。按需用 `--portrait` 核对内嵌照片和原图。选择排除词时不要误伤真实职务。
-- `--spacing` 控制 Word 行距倍数，默认 1.04。空间充足时可增加。页数由 `--max-pages` 控制，省略即为 1。仅当用户明确要求多页时传入相应上限，如 `--max-pages 2`。该参数不会强制插入分页。若要求恰好两页，另行核实两份成稿实际页数。
-- 成功时 `files/` 包含 HTML、PDF、DOCX 和内部 `validation.json`。`review/` 有 PDF、Word 各页预览及手机截图。失败时保留排查材料，修改工作稿后重试到新目录。仅在验收通过后交付正式文件，保留原件。
+You can skip the last command if Chrome is already installed. Run the [fictional example](../examples/operations.html) first to check the environment. Use `python3 -B scripts/build.py --help` for the English options or add `--lang zh` for Chinese.
 
-## 最后检查
+Run from the skill root with a filled-in HTML copy and a **new** output directory. If needed, set `NODE_PATH` to the module directory containing Playwright or run from a trusted workspace with Playwright installed using the full script path.
 
-1. 脚本检查未替换字段、A4 页数、手机宽度、链接目标集合、可选照片，并比较 HTML 正文、可复制 PDF 文字、Word 正文与 Word 渲染文字。比较忽略空白、列表符和竖线。脚本不验证事实、链接能否访问或招聘系统评分。
-2. 打开 `review/pdf-*.png`、`review/word-*.png`、`review/mobile.png`，查看标题、日期、行尾、拥挤、异常留白、遮挡和最后一行。超页先按岗位相关度删减内容，合并重复职责，再优化间距。保留正常字号，不使用裁切、隐藏或整页缩放。网页按屏幕自然滚动，打印默认一页。
-3. 逐项复核姓名、联系信息、日期、岗位、关键数字、主语与项目状态。实际完成后才更新内部检查状态。向用户提供要求的文件和必要说明，Word 页数注明实际验证方式。不要交付缓存、检查目录或其他候选人的材料。
+```bash
+python3 -B scripts/build.py /path/to/resume.html /path/to/new-proof --lang en --paper a4 --stem Resume
+```
+
+| Option | Use |
+| --- | --- |
+| `--lang en` or `--lang zh` | Choose the language of help and status messages. The template and content determine the resume language. |
+| `--paper a4` or `--paper letter` | Choose the paper size for all three formats. A4 is the default. |
+| `--max-pages` | Defaults to 1. Change only for an explicit user request. A limit of 2 allows up to two pages. |
+| `--stem` | Set the PDF and DOCX filename without directories or extensions. |
+| `--exclude` | Repeat for obsolete terms to check in text, image descriptions and links. Avoid terms that are also real job titles. |
+| `--portrait` | Compare the embedded photo with the supplied original. |
+| `--spacing` | Set the Word line spacing multiplier. Default 1.04. |
+
+The exporter rebuilds the HTML head and removes previous metadata and HTML comments. This is a limited check. Verify contact links, visible text and any supplied image separately. Keep generated folders private. If LibreOffice is missing, the script reports incomplete verification and preserves available files.
+
+## Review before sharing
+
+1. On success `files/` contains HTML, PDF, DOCX and an internal `validation.json`. The exporter checks placeholders, page size, page count, viewport widths, link targets and optional photo presence. It compares text across HTML, the PDF, the native Word document and the LibreOffice rendering, ignoring whitespace, bullet markers and vertical bars. This does not verify factual claims, live URLs or compatibility with a particular recruiting system.
+2. Inspect `review/pdf-*.png`, `review/word-*.png` and `review/mobile.png`. Check names, dates, line endings, missing glyphs and the final line. For overflow, remove repetitive duties and low-value details before tuning spacing. Never clip the page. Run again in a fresh directory after edits.
+3. Compare roles, numbers and project status with the candidate's sources and across translations. Mark reviews complete only after doing them. Deliver the requested files. Keep the review material, cache and other candidates' data private.
