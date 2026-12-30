@@ -45,8 +45,11 @@ async function printResume(input, review, paper = "A4", lang = "en") {
       }));
       if (metrics.width > width || !metrics.loaded)
         throw new Error(zh ? (`在 ${width}px 下出现网页横向溢出或图片缺失。`) : "HTML overflow or missing image at " + width + "px");
-      if (width === 390)
-        await page.screenshot({path: path.join(review, "mobile.png"), fullPage: true});
+      if (width === 390) {
+        // Capture the resume itself. A short document can leave repeated browser
+        // tiles below the content in a full viewport screenshot.
+        await page.locator("main").screenshot({path: path.join(review, "mobile.png")});
+      }
       widths[width] = metrics.width;
     }
     await page.emulateMedia({media: "print"});

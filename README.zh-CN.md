@@ -1,66 +1,83 @@
-# better-resume
+# better-resume V2
 
-[English](README.md) · 简体中文 · [一页英文成稿](docs/preview.png) · [导出指南](references/delivery.zh-CN.md)
+[English](README.md) · [安装](#安装) · [一页成稿示例](docs/preview.png) · [文件导出](references/delivery.zh-CN.md)
 
-把“参与过什么”写成“我做了什么判断，交付了什么，解决了谁的问题”。
+**给一份原简历和岗位描述，拿到一页有重点的定制简历。** better-resume 是一个需要安装到 Codex 的中英文简历 Skill。它会挑选最能说明你适合这个岗位的经历，重排上半页，把个人贡献写具体，删去分散注意力的内容。
 
-**better-resume** 是一个中英文简历写作 Skill。给它一份现有简历或几段经历，再附上岗位描述，它会围绕招聘方关心的任务重组选材，帮你写出能在面试中讲清楚的个人贡献。适合校招、跨行业转岗，也适合把技术和研究经历讲给非专业读者。
+## 同一位候选人，换个岗位，第一条经历怎么写？
 
-**推荐一页，默认一页。** 支持单段改写、完整简历，以及 HTML、PDF 和可编辑 Word 导出。
+一位药学毕业生连续两年做实验室组会纪要，还参加过一次校内创业比赛。以下为虚构示例。
 
-## 同一段经历，怎么写出不同的价值
-
-下面是一个虚构案例。候选人每周整理退货工单，发现顾客常把“已寄回”当成“退款完成”，于是画了流程图、写了四条答复。主管把这些内容收进了交班手册。
-
-| 应聘方向 | 简历里的写法 |
+| 投递方向 | 招聘方先看到的内容 |
 | --- | --- |
-| 产品运营 | 从退货工单中识别出用户容易混淆的两个节点，绘制状态图，明确寄回商品与退款完成时应分别给出什么提示。 |
-| 客服培训 | 把退货流程整理成一张图和四条常见问题答复，供客服解释寄回与退款的区别，内容被主管纳入交班手册。 |
+| 医药项目协调 | 连续两年按周梳理组会未决事项，逐项记录对应成员及下次汇报时间，供导师跟进研究进度。 |
+| 产品助理 | 在校内创业比赛中访谈 8 名同学，梳理预约流程中的问题，据此绘制预约工具原型。 |
 
-两版都保留了候选人的真实分工。没有客诉统计，就用手册采纳这个可核实的结果。更多例子见[选材与改写实例](references/positioning.zh-CN.md)。
+第一份突出持续跟进和协作，省去关联较弱的校园比赛。第二份把比赛放在项目经历首位，组会工作缩成一行。正式任职仍保留真实身份和时间，原型也不会被写成已经上线的产品。
+
+[查看两版自我评价与选材思路](references/positioning.zh-CN.md) · [查看完整英文简历](docs/preview.png)
+
+<details>
+<summary>展开对比两份简历的手机预览</summary>
+
+| 医药项目协调 | 产品助理 |
+| --- | --- |
+| [![突出两年组会跟进的简历](docs/coord.zh-CN.png)](docs/coord.zh-CN.png) | [![访谈与原型前置的简历](docs/product.zh-CN.png)](docs/product.zh-CN.png) |
+
+</details>
 
 ## 安装
 
-在 macOS 或 Linux 上可以直接运行以下命令。
+在 Codex 对话框发送下面这句话，安装一次即可。
+
+```text
+$skill-installer 请从 GitHub 的 Goodoweswin/better-resume 安装仓库根目录的 Skill，路径为 .，安装名为 better-resume。若已安装，请保留原文件。
+```
+
+新开会话，在技能列表选择 `better-resume`，发来原简历和岗位描述，再说一句就行。
+
+> $better-resume 帮我针对这个岗位改简历。
+
+没有完整简历，也可以给几段经历和一个求职方向。换岗位时，在同一会话里贴上新的岗位描述即可。它会重新查看原始材料，找回上一版没写、这次却有用的经历。
+
+<details>
+<summary>手动安装、更新或排查安装问题</summary>
+
+[下载 ZIP](https://github.com/Goodoweswin/better-resume/archive/refs/heads/main.zip)，解压后找到直接包含 `SKILL.md` 的文件夹，改名为 `better-resume`，放进 Codex 的用户技能目录。内置安装器默认路径为 `~/.codex/skills/better-resume/SKILL.md`。不要多套一层文件夹。
+
+使用 Git 的 macOS 或 Linux 用户也可以在终端首次安装。
 
 ```bash
 git clone https://github.com/Goodoweswin/better-resume.git "${CODEX_HOME:-$HOME/.codex}/skills/better-resume"
 ```
 
-也可以[下载 ZIP](https://github.com/Goodoweswin/better-resume/archive/refs/heads/main.zip)，解压后找到含有 `SKILL.md` 的文件夹，将它改名为 `better-resume` 并放入 `$CODEX_HOME/skills`，使用默认目录时放入 `~/.codex/skills`。确认路径为 `better-resume/SKILL.md`，避免多套一层目录。如果已有同名版本，请先保留自己的改动。开启新会话，用 `$better-resume` 调用。仅改文案不需要安装导出依赖。
+更新前先把自己的修改备份到技能目录之外。通过 Git 安装且工作区干净时，可在克隆目录运行 `git pull --ff-only`。手动安装的用户可先将旧文件夹移出技能目录，再安装新版本。打开 `SKILL.md` 可查看 **better-resume V2** 标题。若找不到技能，请检查文件夹层级并重启 Codex。
 
-## 试一试
+</details>
 
-可以用中文沟通，单独指定成稿语言。修改现有简历时默认沿用原稿语言。用零散笔记新写简历时，优先匹配岗位描述的语言，没有其他提示则默认英文。
+## 使用时会怎样处理
 
-**根据岗位定制**
+- **直接给成稿。** 只改一句就只给一句。只有缺少会影响核心卖点的信息时，才追问一个关键问题。无需先做测评。
+- **推荐一页，默认一页。** 不同岗位和不同语言各自成稿。只有明确要求时才增加页数。
+- **沟通语言和简历语言可以不同。** 改已有简历时默认沿用原稿语言，也可指定翻译。用笔记新写时优先匹配岗位描述的语言，无法判断时默认英文。
 
-> $better-resume 请根据这份 JD 和我的简历做一页中文版。把最匹配的经历放在上半页，保留个人分工，导出 HTML、PDF 和可编辑 Word。
-
-**跨行业转岗**
-
-> $better-resume 我从酒店前台转软件实施，参与过一次预订系统切换。请帮我找到可迁移的经验，只改项目经历，分别给出偏业务流程和偏用户培训的写法。
-
-**英文简历**
-
-> $better-resume 根据我的中文简历和这份英文 JD，改成一页英文简历，用中文说明取舍。保留本人分工，论文、资历和项目进展按原始材料写。
-
-**双语投递**
-
-> $better-resume 同一份经历分别做中文和英文简历，每种语言一页。中文用 A4，英文按招聘要求用 US Letter。核对两版的职位、时间、数字和成果归属。
-
-没有现成简历也可以开始。写明应用场景、你亲自做过的事和最终交付物即可。联系方式可以先打码，请勿把真实简历、照片或私人材料提交到公开仓库。
+可以先隐去联系方式。请把真实简历、照片和作品放在公开仓库之外。
 
 ## 文件导出
 
-三格式导出可选[中文模板](assets/resume.zh-CN.html)或[英文模板](assets/resume.html)，需要 Python 3、Node.js、Playwright、Chrome 或 Chromium、LibreOffice 及对应语言的字体。Python 依赖为 `lxml`、`python-docx`、`pypdf`、`pypdfium2` 和 `Pillow`。
+安装 Skill 后就能改文案。生成 HTML、PDF 和可编辑 Word 时再按[导出指南](references/delivery.zh-CN.md)配置工具。[中文模板](assets/resume.zh-CN.html)和[英文模板](assets/resume.html)默认 A4，也支持 US Letter。
 
-脚本会分别渲染 PDF 和 Word，核对纸张规格、页数、正文、链接和手机布局，并生成预览。默认纸张为 A4，可按要求改用 US Letter。任一版本超过一页就提示精简。只有明确要求多页时才调整上限。最终请核对版面、日期、数字和成果归属。
+<details>
+<summary>用虚构样例检查导出环境</summary>
 
-在仓库根目录运行下面的命令，即可用虚构履历试跑英文导出。提示信息为中文。输出目录须为新目录。
+在安装目录使用已配好导出依赖的 Python，选择一个新输出目录。
 
 ```bash
 python3 -B scripts/build.py examples/operations.html ../resume-demo --lang zh --paper letter --stem Resume --spacing 1.2
 ```
 
-[查看导出与验收步骤](references/delivery.zh-CN.md) · [查看 Skill 指令](SKILL.md)
+在 `files/` 查看成稿和校验结果，在 `review/` 检查页面预览。脚本会分别检查 PDF 和 Word 页数、正文、链接与手机布局。Word 使用 LibreOffice 渲染，实际分页可能因软件和字体而异。交付前仍需核对事实与最终版面。
+
+</details>
+
+[Skill 指令](SKILL.md) · [更多改写实例](references/positioning.zh-CN.md) · [写作测试](tests/writing.md)

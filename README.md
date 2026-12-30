@@ -2,84 +2,87 @@
 
 <p align="center">
   <a href="#install">Install</a> &nbsp; · &nbsp;
-  <a href="#try-it">Try it</a> &nbsp; · &nbsp;
+  <a href="README.zh-CN.md">简体中文</a> &nbsp; · &nbsp;
   <a href="docs/preview.png">Sample resume</a> &nbsp; · &nbsp;
-  <a href="references/delivery.md">Export guide</a> &nbsp; · &nbsp;
-  <a href="README.zh-CN.md">简体中文</a>
+  <a href="references/delivery.md">Export guide</a>
 </p>
 
-**better-resume** turns rough notes and a job description into a one-page resume you can explain in an interview. Use it in Codex to rewrite a bullet, highlight transferable skills or prepare separate English and Chinese applications. Export HTML, PDF and editable Word when you need files.
+**better-resume V2** is a Codex skill that turns your resume and a job description into a focused, one-page application. It chooses what to lead with, what to shorten and what to leave out. Write in English or Chinese.
 
-## What did you actually do?
+## Same person, two openings
 
-<a href="docs/preview.png"><img src="docs/preview.png" alt="One-page sample resume for a hotel supervisor moving into software implementation" width="31%" align="right"></a>
+A pharmacy graduate took weekly lab meeting notes for two years and entered a campus entrepreneurship competition. Which experience should get the first few lines?
 
-**First draft**
+| Applying for | What the recruiter sees first |
+| --- | --- |
+| Pharmaceutical project coordinator | Kept a weekly log of unresolved questions, team contacts and reporting dates for two years. The supervisor used it to review progress. |
+| Product assistant | Interviewed eight students about booking problems and turned their feedback into a prototype for a campus entrepreneurship competition. |
 
-> Helped with a booking system rollout.
+The first version puts research experience near the top and leaves out the optional competition. The second opens with the prototype and trims the meeting notes to one line. The candidate never shipped the tool. Both drafts keep the facts straight.
 
-**One useful follow-up**
+[See how the two drafts differ](references/positioning.md) · [View a complete one-page example](docs/preview.png)
 
-What did you do when a booking went wrong?
+<details>
+<summary>Compare the two mobile previews</summary>
 
-**The candidate's notes**
+| Project coordination | Product |
+| --- | --- |
+| [![Resume emphasizing two years of weekly follow-up](docs/coord.en.png)](docs/coord.en.png) | [![Resume leading with interviews and a prototype](docs/product.en.png)](docs/product.en.png) |
 
-The project manager ran the rollout. I found that changing dates sometimes created a second booking. I reproduced the error, sent the steps to the vendor, tested the fixes and told the project manager what still failed.
-
-**For a software implementation role**
-
-- Reproduced a duplicate booking error triggered by date changes and sent the vendor the steps to recreate it.
-- Retested the vendor’s fixes and reported unresolved cases to the project manager.
-
-The rewrite gives the interviewer something specific to ask about. No invented impact figures or inflated ownership.
-
-[View the fictional one-page example](docs/preview.png) · [Read more rewrites](references/positioning.md)
-
-<br clear="right">
+</details>
 
 ## Install
 
-In a terminal on macOS or Linux, clone the skill into your Codex skills folder.
+Install once in Codex. Send this message in a Codex chat.
+
+```text
+$skill-installer Install the skill from the root of Goodoweswin/better-resume on GitHub. Use path . and name better-resume. Keep any existing installation intact.
+```
+
+Start a new chat, select `better-resume` from the skills list, attach your resume and paste the job description. A few notes and a target role also work.
+
+> $better-resume Tailor my resume to this job.
+
+You can switch openings in the same chat. The skill revisits your original material, including relevant details the last draft left out. If a missing fact would change the main point, it can ask one focused question. You can also request just a single bullet.
+
+<details>
+<summary>ZIP installation, Git and updates</summary>
+
+[Download the ZIP](https://github.com/Goodoweswin/better-resume/archive/refs/heads/main.zip). Extract it, find the directory directly containing `SKILL.md`, rename that directory `better-resume` and place it inside the Codex user skills directory. For the bundled installer the default is `~/.codex/skills/better-resume/SKILL.md`. Avoid nesting the folder twice.
+
+For a fresh installation on macOS or Linux with Git, run the following in a terminal.
 
 ```bash
 git clone https://github.com/Goodoweswin/better-resume.git "${CODEX_HOME:-$HOME/.codex}/skills/better-resume"
 ```
 
-Or [download the ZIP](https://github.com/Goodoweswin/better-resume/archive/refs/heads/main.zip). Extract it, find the folder containing `SKILL.md`, rename that folder `better-resume` and put it in your Codex `skills` directory. The default path is `~/.codex/skills/better-resume/SKILL.md`.
+For an update, back up your edits outside the skills directory first. With a clean Git clone, run `git pull --ff-only` inside that clone. For a manual install, move the existing folder outside the skills directory before installing the new copy. Check for **better-resume V2** in `SKILL.md`. If the skill is missing, check the folder level and restart Codex.
 
-Start a new Codex session and type `$better-resume`. **Text editing needs no export tools.** You can start with redacted notes. Keep real applications, contact details and photos outside this public repository.
+</details>
 
-## Try it
+## What you get
 
-**Make a career change**
+- **One page is recommended and is the default**, including for senior roles. Request more pages explicitly. Each job or language gets its own version.
+- **A resume grounded in your experience.** It highlights your decisions and concrete contributions. Formal jobs, dates and titles stay accurate. A sample, a job ad or a team outcome cannot supply missing personal achievements.
+- **Your choice of language.** Keep the original language or request a translation. A new draft follows the posting when clear and otherwise defaults to English. You can ask for feedback in a different language.
 
-> $better-resume I’m moving from hotel operations into software implementation. Use my notes and this job description to rewrite my top three bullets. Explain which details show transferable skills.
+Redact contact details if you like. Keep real resumes, photos and generated files outside this public repository. All examples are fictional.
 
-**Show technical work to a broader audience**
+## File export
 
-> $better-resume Rewrite this research project for a data analyst role. Keep one technical detail that helps a specialist judge the work. Give me a version a recruiter can understand.
+Writing in Codex works after installation. To produce HTML, PDF and editable Word, see the [local export setup](references/delivery.md#run-the-local-exporter). The [English](assets/resume.html) and [Chinese](assets/resume.zh-CN.html) templates support A4 by default and US Letter on request.
 
-**Work across languages**
+<details>
+<summary>Run the sample export</summary>
 
-> $better-resume Turn my Chinese resume into a one-page English resume for this posting. Give feedback in Chinese. Keep job titles, dates, numbers and project status consistent.
-
-**One page is recommended and is the default**, including for senior roles. Ask explicitly for more pages if needed. New drafts use the target posting’s language when clear and otherwise default to English. Existing resumes keep their language unless you request a translation or the application specifies one.
-
-## Export a sample
-
-With the [export dependencies](references/delivery.md#run-the-local-exporter) available, run this from the repository root. Choose a fresh output folder for each run.
+From the installed skill directory, use a Python environment with the export dependencies and a new output folder.
 
 ```bash
 python3 -B scripts/build.py examples/operations.html ../resume-demo --paper letter --stem Resume --spacing 1.2
 ```
 
-The [fictional example](examples/operations.html) works without personal data. For your own application, start with the [English](assets/resume.html) or [Chinese](assets/resume.zh-CN.html) template. A4 is the default. US Letter works with either language.
+Find the resume and validation report in `files/` and the page previews in `review/`. The exporter checks the PDF and Word page counts separately, compares text and links, and tests mobile layout. Word pagination uses LibreOffice and can vary with the application and fonts. Review the final layout and claims yourself.
 
-| Output | What you get |
-| --- | --- |
-| `files/` | HTML, PDF, editable DOCX and an internal validation report |
-| `review/` | PDF and Word page previews, a mobile screenshot and temporary rendering files |
+</details>
 
-The exporter checks the PDF and Word page counts independently, compares extracted text and link targets, and checks for mobile overflow. Review the claims and final layout yourself. Word pagination is verified with LibreOffice and can vary by application and installed fonts.
-
-[Skill instructions](SKILL.md) · [Writing examples](references/positioning.md) · [Export and review](references/delivery.md) · [Writing checks](tests/writing.md)
+[Skill instructions](SKILL.md) · [Writing examples](references/positioning.md) · [Writing checks](tests/writing.md)

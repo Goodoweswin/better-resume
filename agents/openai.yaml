@@ -1,4 +1,4 @@
 interface:
   display_name: "better-resume"
-  short_description: "Tailor a one-page resume in English or Chinese"
-  default_prompt: "Use $better-resume to tailor my one-page resume to this role and show what I personally contributed."
+  short_description: "Tailor a one-page resume to the job in English or Chinese"
+  default_prompt: "Use $better-resume to tailor my resume to this job."

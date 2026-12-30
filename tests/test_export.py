@@ -95,6 +95,21 @@ class ExportTest(unittest.TestCase):
             self.export(html)
         self.assertFalse((self.out / "files/validation.json").exists())
 
+    def test_mobile_preview_follows_content_height(self):
+        # A short page should end at the last row. Also cover a full scroll.
+        for height in (430, 1270):
+            with self.subTest(height=height):
+                review = self.home / str(height)
+                review.mkdir()
+                self.src.write_text(
+                    '<!doctype html><style>body{margin:0}main{height:%dpx}</style>'
+                    '<main><header><h1 style="margin:0">Sample</h1></header></main>' % height,
+                    encoding="utf-8",
+                )
+                build.print_html(self.src, review, "A4")
+                with Image.open(review / "mobile.png") as preview:
+                    self.assertEqual(preview.size, (390, height))
+
     def test_word_overflow(self):
         with self.assertRaisesRegex(ValueError, "WORD rendered"):
             self.export(self.body, "--spacing", "3")

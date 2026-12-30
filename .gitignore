@@ -15,6 +15,10 @@ node_modules/
 !assets/resume.zh-CN.html
 !examples/operations.html
 !docs/preview.png
+!docs/coord.en.png
+!docs/product.en.png
+!docs/coord.zh-CN.png
+!docs/product.zh-CN.png
 /files/
 /review/
 /output/

@@ -19,6 +19,12 @@
 
 脚本依赖 Python 3（lxml、python-docx、pypdf、pypdfium2、Pillow）、Node.js 和 Playwright（可加载 `playwright` 模块并有 Chrome 或 Chromium）、LibreOffice（`soffice`）及相应语言字体。优先用已有的本地运行时。脚本可从 PATH 和常见 Codex 运行时位置查找工具。无需云端服务，不会自动安装依赖。
 
+若默认 Python 报缺少 `lxml` 等模块，先检查已有项目环境或 Codex 提供的 Python。用候选解释器运行下面的检查，成功后用同一解释器导出。缺少渲染工具不影响已安装 Skill 的文字改写。
+
+```bash
+python3 -B -c 'import lxml, docx, pypdf, pypdfium2, PIL'
+```
+
 如需另建环境，可参考[依赖安装命令](delivery.md#run-the-local-exporter)，先用[虚构示例](../examples/operations.html)验证环境。运行 `python3 -B scripts/build.py --lang zh --help` 查看中文帮助。
 
 在 Skill 根目录执行下例，把路径换成本次已填好的工作稿和**尚不存在**的输出目录。如使用外部 Node 环境，令 `NODE_PATH` 指向安装了 Playwright 的模块目录，或从已安装该模块的受信工作区调用脚本。

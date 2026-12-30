@@ -20,6 +20,12 @@ Copy the [English template](../assets/resume.html) or [Chinese template](../asse
 
 Use Python 3 with `lxml`, `python-docx`, `pypdf`, `pypdfium2` and `Pillow`. The other requirements are Node.js with the `playwright` module, Google Chrome or Playwright Chromium, LibreOffice with `soffice`, and fonts covering the document's characters. Use your existing runtime if it has these dependencies.
 
+Before asking the user to install anything, check whether the current Codex Python environment already provides the exporter modules. If the default interpreter reports a missing module such as `lxml`, run this check with the available project or Codex interpreter. Use the working interpreter for the export command below.
+
+```bash
+python3 -B -c 'import lxml, docx, pypdf, pypdfium2, PIL'
+```
+
 If you need a separate environment, install the dependencies from the repository root. For example, on macOS or Linux with Python 3, Node.js, npm and LibreOffice installed, use the following commands.
 
 ```bash
